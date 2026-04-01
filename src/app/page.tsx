@@ -33,7 +33,7 @@ export default function Home() {
       const res = await fetch("/api/generate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ formData, systemPrompt: '' + sp_esc + '' }),
+        body: JSON.stringify({ formData, systemPrompt: "Generate comprehensive accessibility recommendations including: feature recommendations by disability category (motor/visual/auditory/cognitive), controller remapping suggestions, visual accessibility (colorblind modes, text sizing, UI contrast), audio accessibility (subtitles, visual audio cues), cognitive accessibility (adjustable difficulty, save states, tutorial options), community resources, and implementation priority ranking." }),
       });
       const data = await res.json();
       if (data.error) { setError(data.error); return; }
@@ -50,7 +50,7 @@ export default function Home() {
       <div className="max-w-4xl mx-auto p-6">
         <header className="mb-8">
           <h1 className={"text-3xl font-bold bg-gradient-to-r from-zinc-500 to-gray-600 bg-clip-text text-transparent"}>
-            {'' + title_esc + ''}
+            "AI Gaming Accessibility & Inclusive Design Advisor"
           </h1>
           <p className="text-zinc-400 mt-2 text-sm">Fill in the options below and generate your game content instantly.</p>
         </header>
